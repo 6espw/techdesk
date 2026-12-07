@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* dark: utilities follow the .dark class set by the theme selector (see ThemeContext). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * TechDesk design tokens. Tailwind turns each --color-* into utilities,
+ * e.g. bg-navy, text-primary, bg-crimson-soft, border-line.
+ */
+@theme {
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  /* Type scale: 16px base; "sm" (tables, sidebar, forms) is 15px, "xs" (labels) 13px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.45rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6rem;
+
+  --color-navy: #0f172a;
+  --color-navy-light: #1e293b;
+  /* "primary" is used for text, icons and outlines; "primary-solid" for filled buttons with white text. */
+  --color-primary: #4338ca;
+  --color-primary-dark: #3730a3;
+  --color-primary-soft: #e0e7ff;
+  --color-primary-solid: #4338ca;
+  --color-primary-solid-dark: #3730a3;
+  --color-violet: #7c3aed;
+  --color-violet-soft: #ede9fe;
+  --color-corporate: #2563eb;
+  --color-corporate-soft: #dbeafe;
+  --color-orange: #ea580c;
+  --color-orange-soft: #ffedd5;
+  /* Solid fills behind white icons; identical in both themes for steady contrast. */
+  --color-orange-solid: #ea580c;
+  --color-success-solid: #047857;
+  --color-corporate-solid: #2563eb;
+  --color-crimson: #dc2626;
+  --color-crimson-dark: #b91c1c;
+  --color-crimson-soft: #fee2e2;
+  --color-crimson-solid: #dc2626;
+  --color-crimson-solid-dark: #b91c1c;
+  --color-success: #059669;
+  --color-success-soft: #d1fae5;
+  --color-canvas: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-line: #dde3ec;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+}
+
+/*
+ * Dark theme: the same token names with dark values, so every component switches without
+ * extra classes. Text colors are lighter tints; filled buttons keep darker "solid" shades so
+ * white text stays readable (WCAG AA).
+ */
+.dark {
+  color-scheme: dark;
+  --color-navy: #020617;
+  --color-navy-light: #1e293b;
+  --color-primary: #a5b4fc;
+  --color-primary-dark: #c7d2fe;
+  --color-primary-soft: #26245a;
+  --color-primary-solid: #4f46e5;
+  --color-primary-solid-dark: #4338ca;
+  --color-violet: #c4b5fd;
+  --color-violet-soft: #2e2259;
+  --color-corporate: #93c5fd;
+  --color-corporate-soft: #172a52;
+  --color-orange: #fdba74;
+  --color-orange-soft: #47210c;
+  --color-crimson: #fca5a5;
+  --color-crimson-dark: #f87171;
+  --color-crimson-soft: #4a1717;
+  --color-crimson-solid: #dc2626;
+  --color-crimson-solid-dark: #b91c1c;
+  --color-success: #6ee7b7;
+  --color-success-soft: #0b3b30;
+  --color-canvas: #0b1222;
+  --color-surface: #151e32;
+  --color-line: #2c3a55;
+  --color-ink: #f1f5f9;
+  --color-muted: #b3bdd0;
+  --color-slate-50: #1b2540;
+  --color-slate-100: #26314d;
+  --color-slate-200: #33405f;
+  --color-slate-700: #dbe2ee;
+  --color-slate-900: #f1f5f9;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible keyboard focus everywhere (mouse clicks do not show it). */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Respect the operating system setting for reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base text-ink;
+    font-feature-settings: "cv11", "ss01";
+  }
+}

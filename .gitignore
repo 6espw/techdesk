@@ -1,0 +1,50 @@
+# --- Secrets and local environment ---
+.env
+.env.*
+!.env.example
+
+# --- Backend (Maven / Java) ---
+backend/target/
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+hs_err_pid*.log
+
+# --- Frontend (Node / Vite) ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/e2e/.tmp/
+npm-debug.log*
+
+# --- IDEs and editors ---
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.settings/
+.project
+.classpath
+.factorypath
+
+# --- Operating system files ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# Database dumps and backups (migrations in db/migration stay tracked)
+*.dump
+*.backup
+*.bak
+*.sql.gz
+dump*.sql
+backup*.sql
+backups/
+
+# Local keys and certificates
+*.pem
+*.key
+*.p12
+*.jks
